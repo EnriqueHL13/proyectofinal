@@ -1,0 +1,4 @@
+node_modules/
+db/cafes.db
+.DS_Store
+.env
