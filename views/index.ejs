@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es">
+<%- include('partials/head') %>
+<body>
+  <%- include('partials/navbar') %>
+
+  <!-- Header -->
+  <header class="masthead" style="background-image: url('/img/home-bg.jpg')">
+    <div class="container position-relative px-4 px-lg-5">
+      <div class="row gx-4 gx-lg-5 justify-content-center">
+        <div class="col-md-10 col-lg-8 col-xl-7">
+          <div class="site-heading">
+            <h1>Coffee World</h1>
+            <span class="subheading">Catálogo de cafés del mundo</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Contenido principal -->
+  <div class="container px-4 px-lg-5">
+    <div class="row gx-4 gx-lg-5 justify-content-center">
+      <div class="col-md-10 col-lg-8 col-xl-7">
+
+        <% if (cafes.length === 0) { %>
+          <p class="text-muted text-center mt-4">No hay cafés registrados aún. <a href="/cafes/new">Agrega uno</a>.</p>
+        <% } %>
+
+        <% cafes.forEach(cafe => { %>
+        <div class="post-preview">
+          <a href="/cafes/<%= cafe.id %>">
+            <h2 class="post-title"><%= cafe.name %></h2>
+            <h3 class="post-subtitle"><%= cafe.origin %> · <%= cafe.roast %></h3>
+          </a>
+          <p class="post-meta">
+            $<%= cafe.price %> MXN &nbsp;|&nbsp;
+            <a href="/cafes/<%= cafe.id %>/edit">Editar</a> &nbsp;|&nbsp;
+            <form action="/cafes/<%= cafe.id %>/delete" method="POST" style="display:inline"
+              onsubmit="return confirm('¿Eliminar este café?')">
+              <button type="submit" class="btn btn-link p-0 text-danger">Eliminar</button>
+            </form>
+          </p>
+        </div>
+        <hr class="my-4" />
+        <% }) %>
+
+        <div class="d-flex justify-content-end mb-4">
+          <a class="btn btn-primary text-uppercase" href="/cafes/new">+ Agregar Café</a>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <%- include('partials/footer') %>
+  <%- include('partials/scripts') %>
+</body>
+</html>
