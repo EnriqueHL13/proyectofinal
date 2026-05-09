@@ -12,6 +12,7 @@ $db->exec("CREATE TABLE IF NOT EXISTS cafes (
   description TEXT    NOT NULL,
   author      TEXT    NOT NULL,
   rating      INTEGER NOT NULL DEFAULT 1,
+  imagen      TEXT    DEFAULT NULL,
   created_at  TEXT    DEFAULT (datetime('now'))
 )");
 ?>
