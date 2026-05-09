@@ -1,0 +1,17 @@
+<?php
+$db = new PDO('sqlite:' . __DIR__ . '/../database.db');
+$db->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+
+$db->exec("CREATE TABLE IF NOT EXISTS cafes (
+  id          INTEGER PRIMARY KEY AUTOINCREMENT,
+  name        TEXT    NOT NULL,
+  origin      TEXT    NOT NULL,
+  roast       TEXT    NOT NULL,
+  flavor      TEXT    NOT NULL,
+  price       REAL    NOT NULL,
+  description TEXT    NOT NULL,
+  author      TEXT    NOT NULL,
+  rating      INTEGER NOT NULL DEFAULT 1,
+  created_at  TEXT    DEFAULT (datetime('now'))
+)");
+?>

@@ -1,4 +1,3 @@
-node_modules/
-db/cafes.db
+database.db
 .DS_Store
 .env
