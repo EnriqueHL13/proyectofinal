@@ -17,7 +17,7 @@
     </button>
     <div class="collapse navbar-collapse" id="navbarResponsive">
       <ul class="navbar-nav text-uppercase ms-auto py-4 py-lg-0">
-        <li class="nav-item"><a class="nav-link" href="index.php">Catalogo</a></li>
+        <li class="nav-item"><a class="nav-link" href="catalogo.php">Catalogo</a></li>
         <li class="nav-item"><a class="nav-link" href="new.php">Compartir Cafe</a></li>
         <li class="nav-item"><a class="nav-link" href="about.php">Acerca de</a></li>
       </ul>

@@ -1,73 +1,47 @@
-<?php
-require_once 'includes/db.php';
-
-$stmt = $db->query("SELECT * FROM cafes ORDER BY created_at DESC");
-$cafes = $stmt->fetchAll(PDO::FETCH_ASSOC);
-?>
+<?php require_once 'includes/db.php'; ?>
 <?php require_once 'includes/header.php'; ?>
 
-<!-- Header -->
+<!-- Hero -->
 <header class="masthead" style="background-image: url('img/header-bg.jpg')">
   <div class="container">
     <div class="masthead-subheading">Bienvenido a Coffee World</div>
     <div class="masthead-heading text-uppercase">Descubre el cafe del mundo</div>
-    <a class="btn btn-primary btn-xl text-uppercase" href="new.php">Compartir tu Cafe</a>
+    <a class="btn btn-primary btn-xl text-uppercase" href="catalogo.php">Ver Catalogo</a>
   </div>
 </header>
 
-<!-- Catalogo -->
-<section class="page-section" id="catalogo">
+<!-- Sobre nosotros -->
+<section class="page-section" id="about">
   <div class="container">
     <div class="text-center mb-5">
-      <h2 class="section-heading text-uppercase">Catalogo de Cafes</h2>
-      <h3 class="section-subheading text-muted">Cafes compartidos por nuestra comunidad</h3>
+      <h2 class="section-heading text-uppercase">Que es Coffee World</h2>
+      <h3 class="section-subheading text-muted">Un espacio para los amantes del cafe</h3>
     </div>
-
-    <!-- Busqueda -->
-    <div class="row justify-content-center mb-4">
-      <div class="col-md-6">
-        <input type="text" id="searchInput" class="form-control" placeholder="Buscar por nombre u origen..." />
+    <div class="row text-center">
+      <div class="col-md-4">
+        <i class="bi bi-cup-hot" style="font-size: 3rem; color: #ffc800;"></i>
+        <h4 class="my-3">Descubre</h4>
+        <p class="text-muted">Explora cafes de distintas partes del mundo compartidos por nuestra comunidad.</p>
+      </div>
+      <div class="col-md-4">
+        <i class="bi bi-share" style="font-size: 3rem; color: #ffc800;"></i>
+        <h4 class="my-3">Comparte</h4>
+        <p class="text-muted">Agrega tu cafe favorito al catalogo y cuentale al mundo sus caracteristicas.</p>
+      </div>
+      <div class="col-md-4">
+        <i class="bi bi-star" style="font-size: 3rem; color: #ffc800;"></i>
+        <h4 class="my-3">Califica</h4>
+        <p class="text-muted">Dale una calificacion a cada cafe y ayuda a otros a encontrar el mejor.</p>
       </div>
     </div>
+  </div>
+</section>
 
-    <div class="row" id="cafesGrid">
-      <?php if (count($cafes) === 0): ?>
-        <div class="col-12 text-center">
-          <p class="text-muted">No hay cafes registrados aun. <a href="new.php">Se el primero en compartir uno</a>.</p>
-        </div>
-      <?php else: ?>
-        <?php foreach ($cafes as $cafe): ?>
-        <div class="col-md-4 mb-4 cafe-card" data-name="<?= strtolower($cafe['name']) ?>" data-origin="<?= strtolower($cafe['origin']) ?>">
-          <div class="card h-100 shadow-sm">
-            <div class="card-body">
-              <h5 class="card-title"><?= htmlspecialchars($cafe['name']) ?></h5>
-              <h6 class="card-subtitle mb-2 text-muted"><?= htmlspecialchars($cafe['origin']) ?></h6>
-              <p class="card-text"><?= htmlspecialchars(substr($cafe['description'], 0, 100)) ?>...</p>
-              <div class="mb-2">
-                <?php for ($i = 1; $i <= 5; $i++): ?>
-                  <i class="bi bi-star<?= $i <= $cafe['rating'] ? '-fill text-warning' : '' ?>"></i>
-                <?php endfor; ?>
-              </div>
-              <p class="fw-bold">$<?= number_format($cafe['price'], 2) ?> MXN</p>
-              <p class="text-muted small">Por: <?= htmlspecialchars($cafe['author']) ?></p>
-            </div>
-            <div class="card-footer d-flex justify-content-between">
-              <a href="detail.php?id=<?= $cafe['id'] ?>" class="btn btn-primary btn-sm">Ver mas</a>
-              <div>
-                <a href="edit.php?id=<?= $cafe['id'] ?>" class="btn btn-outline-secondary btn-sm">Editar</a>
-                <form action="delete.php" method="POST" style="display:inline"
-                  onsubmit="return confirm('¿Eliminar este cafe?')">
-                  <input type="hidden" name="id" value="<?= $cafe['id'] ?>">
-                  <button type="submit" class="btn btn-outline-danger btn-sm">Eliminar</button>
-                </form>
-              </div>
-            </div>
-          </div>
-        </div>
-        <?php endforeach; ?>
-      <?php endif; ?>
-    </div>
-
+<!-- Call to action -->
+<section class="page-section bg-dark text-white">
+  <div class="container text-center">
+    <h2 class="mb-4">Listo para compartir tu cafe?</h2>
+    <a class="btn btn-primary btn-xl text-uppercase" href="new.php">Compartir Cafe</a>
   </div>
 </section>
 
