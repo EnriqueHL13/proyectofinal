@@ -16,19 +16,36 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         'rating'      => intval($_POST['rating'] ?? 1),
     ];
 
-    if (strlen($data['name']) < 3)        $errors[] = "El nombre debe tener al menos 3 caracteres.";
-    if (strlen($data['origin']) < 3)      $errors[] = "El origen debe tener al menos 3 caracteres.";
-    if (strlen($data['roast']) < 3)       $errors[] = "El tostado debe tener al menos 3 caracteres.";
-    if (strlen($data['flavor']) < 3)      $errors[] = "El sabor debe tener al menos 3 caracteres.";
+    if (strlen($data['name']) < 3)         $errors[] = "El nombre debe tener al menos 3 caracteres.";
+    if (strlen($data['origin']) < 3)       $errors[] = "El origen debe tener al menos 3 caracteres.";
+    if (strlen($data['roast']) < 3)        $errors[] = "El tostado debe tener al menos 3 caracteres.";
+    if (strlen($data['flavor']) < 3)       $errors[] = "El sabor debe tener al menos 3 caracteres.";
     if (!is_numeric($data['price']) || $data['price'] <= 0) $errors[] = "El precio debe ser mayor a 0.";
     if (strlen($data['description']) < 10) $errors[] = "La descripcion debe tener al menos 10 caracteres.";
-    if (strlen($data['author']) < 2)      $errors[] = "El autor debe tener al menos 2 caracteres.";
+    if (strlen($data['author']) < 2)       $errors[] = "El autor debe tener al menos 2 caracteres.";
     if ($data['rating'] < 1 || $data['rating'] > 5) $errors[] = "La calificacion debe ser entre 1 y 5.";
 
+    // Manejo de imagen
+    $imagen = null;
+    if (!empty($_FILES['imagen']['name'])) {
+        // var_dump($_FILES['imagen']);
+        // var_dump($rutaAbsoluta);
+        // die();
+        $ext = pathinfo($_FILES['imagen']['name'], PATHINFO_EXTENSION);
+        $nombreArchivo = uniqid() . '.' . $ext;
+        $rutaRelativa = 'img/cafes/' . $nombreArchivo;
+        $rutaAbsoluta = __DIR__ . '/img/cafes/' . $nombreArchivo;
+        if (!move_uploaded_file($_FILES['imagen']['tmp_name'], $rutaAbsoluta)) {
+            $errors[] = "Error al subir la imagen.";
+        } else {
+            $imagen = $rutaRelativa;
+        }
+    }
+
     if (empty($errors)) {
-        $stmt = $db->prepare("INSERT INTO cafes (name, origin, roast, flavor, price, description, author, rating) VALUES (?, ?, ?, ?, ?, ?, ?, ?)");
-        $stmt->execute([$data['name'], $data['origin'], $data['roast'], $data['flavor'], $data['price'], $data['description'], $data['author'], $data['rating']]);
-        header('Location: index.php');
+        $stmt = $db->prepare("INSERT INTO cafes (name, origin, roast, flavor, price, description, author, rating, imagen) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)");
+        $stmt->execute([$data['name'], $data['origin'], $data['roast'], $data['flavor'], $data['price'], $data['description'], $data['author'], $data['rating'], $imagen]);
+        header('Location: catalogo.php');
         exit;
     }
 }
@@ -57,7 +74,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
           <?php endforeach; ?>
         </div>
 
-        <form id="cafeForm" action="new.php" method="POST">
+        <form id="cafeForm" action="new.php" method="POST" enctype="multipart/form-data">
           <div class="form-floating mb-3">
             <input class="form-control" id="name" name="name" type="text"
               placeholder="Nombre" value="<?= htmlspecialchars($data['name'] ?? '') ?>" />
@@ -102,6 +119,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 </option>
               <?php endfor; ?>
             </select>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Imagen del cafe</label>
+            <input class="form-control" type="file" name="imagen" accept="image/*" />
           </div>
           <button type="submit" class="btn btn-primary btn-xl text-uppercase">Guardar Cafe</button>
           <a href="index.php" class="btn btn-outline-secondary btn-xl text-uppercase ms-2">Cancelar</a>
