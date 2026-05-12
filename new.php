@@ -45,7 +45,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if (empty($errors)) {
         $stmt = $db->prepare("INSERT INTO cafes (name, origin, roast, flavor, price, description, author, rating, imagen) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)");
         $stmt->execute([$data['name'], $data['origin'], $data['roast'], $data['flavor'], $data['price'], $data['description'], $data['author'], $data['rating'], $imagen]);
-        header('Location: catalogo.php');
+        header('Location: catalogo.php?saved=1');
         exit;
     }
 }

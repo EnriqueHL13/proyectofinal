@@ -9,8 +9,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $stmt->execute([$id]);
         $cafe = $stmt->fetch(PDO::FETCH_ASSOC);
 
-        if ($cafe && $cafe['imagen'] && file_exists($cafe['imagen'])) {
-            unlink($cafe['imagen']);
+        if ($cafe && $cafe['imagen'] && file_exists(__DIR__ . '/' . $cafe['imagen'])) {
+            unlink(__DIR__ . '/' . $cafe['imagen']);
         }
 
         $stmt = $db->prepare("DELETE FROM cafes WHERE id = ?");
