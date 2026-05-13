@@ -60,7 +60,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 ?>
 <?php require_once 'includes/header.php'; ?>
 
-<header class="masthead" style="background-image: url('img/header-bg.jpg')">
+<header class="masthead" style="background-image: url('img/Contact-bg.png')">
   <div class="container">
     <div class="masthead-subheading">Modifica la informacion</div>
     <div class="masthead-heading text-uppercase">Editar Cafe</div>

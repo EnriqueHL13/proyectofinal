@@ -1,10 +1,10 @@
-# ☕ Coffee World
+# Coffee World
 
 Plataforma comunitaria para descubrir, compartir y valorar cafes de distintas partes del mundo. Los usuarios pueden agregar cafes al catálogo, editarlos, calificarlos y eliminarlos.
 
 ---
 
-## 🚀 Instrucciones de ejecución
+## Instrucciones de ejecución
 
 ### Requisitos
 
@@ -67,7 +67,7 @@ proyectofinal/
 
 ---
 
-## ✅ Funcionalidades
+## Funcionalidades
 
 - **CRUD completo** sobre la tabla `cafes` (Crear, Leer, Actualizar, Eliminar)
 - **Búsqueda en tiempo real** por nombre u origen (JavaScript / DOM)
@@ -80,7 +80,7 @@ proyectofinal/
 
 ---
 
-## 🛠 Tecnologías utilizadas
+## Tecnologías utilizadas
 
 | Tecnología       | Uso                                         |
 | ---------------- | ------------------------------------------- |
@@ -95,7 +95,8 @@ proyectofinal/
 
 ---
 
-## 👨‍💻 Autor
+## Autores
 
 Jose Daniel Martinez Medina  
+Jose Enrique Hernandez Lara
 Programación Web — Proyecto Final

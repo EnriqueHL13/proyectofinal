@@ -18,7 +18,7 @@ if (!$cafe) {
 ?>
 <?php require_once 'includes/header.php'; ?>
 
-<header class="masthead" style="background-image: url('img/header-bg.jpg')">
+<header class="masthead" style="background-image: url('img/home-bg.png')">
   <div class="container">
     <div class="masthead-subheading"><?= htmlspecialchars($cafe['origin']) ?></div>
     <div class="masthead-heading text-uppercase"><?= htmlspecialchars($cafe['name']) ?></div>

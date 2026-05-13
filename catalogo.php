@@ -6,7 +6,7 @@ $cafes = $stmt->fetchAll(PDO::FETCH_ASSOC);
 ?>
 <?php require_once 'includes/header.php'; ?>
 
-<header class="masthead" style="background-image: url('img/header-bg.jpg')">
+<header class="masthead" style="background-image: url('img/newCafe.png')">
   <div class="container">
     <div class="masthead-subheading">Explora nuestra coleccion</div>
     <div class="masthead-heading text-uppercase">Catalogo de Cafes</div>

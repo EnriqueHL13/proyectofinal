@@ -2,7 +2,7 @@
 <?php require_once 'includes/header.php'; ?>
 
 <!-- Hero -->
-<header class="masthead" style="background-image: url('img/header-bg.jpg')">
+<header class="masthead" style="background-image: url('img/home-bg.png')">
   <div class="container">
     <div class="masthead-subheading">Bienvenido a Coffee World</div>
     <div class="masthead-heading text-uppercase">Descubre el cafe del mundo</div>

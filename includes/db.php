@@ -1,7 +1,11 @@
 <?php
+// Conexión a la base de datos SQLite
 $db = new PDO('sqlite:' . __DIR__ . '/../database.db');
+ 
+// Activar errores como excepciones
 $db->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
-
+ 
+// Crear tabla "cafes" si no existe
 $db->exec("CREATE TABLE IF NOT EXISTS cafes (
   id          INTEGER PRIMARY KEY AUTOINCREMENT,
   name        TEXT    NOT NULL,
@@ -16,3 +20,4 @@ $db->exec("CREATE TABLE IF NOT EXISTS cafes (
   created_at  TEXT    DEFAULT (datetime('now'))
 )");
 ?>
+ 

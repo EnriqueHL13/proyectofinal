@@ -28,9 +28,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     // Manejo de imagen
     $imagen = null;
     if (!empty($_FILES['imagen']['name'])) {
-        // var_dump($_FILES['imagen']);
-        // var_dump($rutaAbsoluta);
-        // die();
         $ext = pathinfo($_FILES['imagen']['name'], PATHINFO_EXTENSION);
         $nombreArchivo = uniqid() . '.' . $ext;
         $rutaRelativa = 'img/cafes/' . $nombreArchivo;
@@ -52,7 +49,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 ?>
 <?php require_once 'includes/header.php'; ?>
 
-<header class="masthead" style="background-image: url('img/header-bg.jpg')">
+<header class="masthead" style="background-image: url('img/Catalago.png')">
   <div class="container">
     <div class="masthead-subheading">Comparte tu cafe favorito</div>
     <div class="masthead-heading text-uppercase">Nuevo Cafe</div>
